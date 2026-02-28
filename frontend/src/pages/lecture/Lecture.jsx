@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-import "./lecture.css";
+import "./Lecture.css";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import { server } from "../../main";
@@ -35,7 +35,7 @@ const Lecture = ({ user }) => {
         },
       });
       setLectures(data.lectures);
-      
+
       setLoading(false);
     } catch (error) {
       console.log(error);
@@ -132,9 +132,9 @@ const Lecture = ({ user }) => {
   async function fetchProgress() {
     try {
       const { data } = await axios.get(
-  `${server}/api/user/progress?course=${params.id}`,
-  { headers: { token: localStorage.getItem("token") } }
-);
+        `${server}/api/user/progress?course=${params.id}`,
+        { headers: { token: localStorage.getItem("token") } }
+      );
 
       setCompleted(data.courseProgressPercentage);
       setCompletedLec(data.completedLectures);
@@ -266,9 +266,8 @@ const Lecture = ({ user }) => {
                     <div
                       onClick={() => fetchLecture(e._id)}
                       key={i}
-                      className={`lecture-number ${
-                        lecture._id === e._id && "active"
-                      }`}
+                      className={`lecture-number ${lecture._id === e._id && "active"
+                        }`}
                     >
                       {i + 1}. {e.title}{" "}
                       {progress[0] &&
